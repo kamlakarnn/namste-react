@@ -34,7 +34,7 @@ const Restaurantmenu = () => {
 
   return (
     <div className="menu">
-      <h1>{name}</h1>
+      <h1 className="font-bold py-4 text-lg">{name}</h1>
       <h2>{slugs.restaurant}</h2>
       <ul>
         <li>{cuisines.join(", ")}</li>

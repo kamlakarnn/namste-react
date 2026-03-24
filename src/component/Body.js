@@ -50,9 +50,9 @@ const Body = () => {
     <Shimmer />
   ) : (
     <div className="body">
-      <div className="filter">
+      <div className="search m-4 p-4 flex items-center">
         <button
-          className="filter-btn"
+          className="px-4 py-2 bg-green-100 rounded-lg"
           onClick={() => {
             const filteredList = filteredRestaurants.filter(
               (res) => res.data.avgRating > 4,
@@ -63,15 +63,15 @@ const Body = () => {
           top rated button
         </button>
       </div>
-      <div className="search-container">
+      <div className="search m-4 p-4 flrx items-center">
         <input
           type="text"
-          className="search-box"
+          className="border border-gary-400 p-2 rounded-lg"
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
           placeholder="Search Food or Restaurant"
         />
-        <button
+        <button className="px-4 py-2 bg-lime-200"
           onClick={() => {
             //filter the restaurant cards and update the ui
             console.log(searchText);
@@ -88,7 +88,7 @@ const Body = () => {
           Search
         </button>
       </div>
-      <div className="res-container">
+      <div className="flex flex-wrap">
         {/* <RestaurantCard resData={resList[0]} />
         <RestaurantCard resData={resList[1]} />
         <RestaurantCard resData={resList[2]} />
