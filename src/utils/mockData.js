@@ -138,6 +138,51 @@ const resList = [
       totalRatings: 10000,
       new: false,
     },
+    "menu": [
+        {
+          "title": "Recommended",
+          "items": [
+            {
+              "id": "m1",
+              "name": "Special Kannur Chicken",
+              "price": 25000,
+              "description": "Our chef's special signature dish.",
+              "isVeg": false
+            },
+            {
+              "id": "m2",
+              "name": "Classic Kerala Paratha",
+              "price": 18000,
+              "description": "Authentic multi-layered bread.",
+              "isVeg": true
+            }
+          ]
+        },
+        {
+          "title": "Ice Cream",
+          "items": [
+            {
+              "id": "i1",
+              "name": "Vanilla Bliss",
+              "price": 12000,
+              "isVeg": true
+            }
+          ]
+        },
+        {
+          "title": "Smoothies",
+          "items": [
+            {
+              "id": "s1",
+              "name": "Mango Magic",
+              "price": 14000,
+              "isVeg": true
+            }
+          ]
+        }
+      ],
+      /* ... other existing fields ... */
+    
     subtype: 'basic',
   },
   {

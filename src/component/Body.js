@@ -1,6 +1,6 @@
 import React from "react";
 import resList from "../utils/mockData";
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard, { withPromotedLable } from "./RestaurantCard";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Shimmer from "./shimmer";
@@ -10,6 +10,9 @@ const Body = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([]);
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const [searchText, setSearchText] = useState("");
+
+  // created a new componet by wrapping the RestaurantCard component with the withPromotable HOC
+  const RestaurantCardPromoted = withPromotedLable(RestaurantCard);
 
   useEffect(() => {
     fetchData();
@@ -50,45 +53,48 @@ const Body = () => {
     <Shimmer />
   ) : (
     <div className="body">
-      <div className="search m-4 p-4 flex items-center">
-        <button
-          className="px-4 py-2 bg-green-100 rounded-lg"
-          onClick={() => {
-            const filteredList = filteredRestaurants.filter(
-              (res) => res.data.avgRating > 4,
-            );
-            setFilteredRestaurants(filteredList);
-          }}
-        >
-          top rated button
-        </button>
-      </div>
-      <div className="search m-4 p-4 flrx items-center">
-        <input
-          type="text"
-          className="border border-gary-400 p-2 rounded-lg"
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-          placeholder="Search Food or Restaurant"
-        />
-        <button className="px-4 py-2 bg-lime-200"
-          onClick={() => {
-            //filter the restaurant cards and update the ui
-            console.log(searchText);
-            //we filter the restaurant from listofrestaurants
-            const filteredRestaurants = listOfRestaurants.filter((res) => {
-              const name = res?.data?.name;
-              if (!name) return false;
-              return name.toLowerCase().includes(searchText.toLowerCase());
-            });
+      <div className="flex space-x-10 rounded-lg ">
+        <div className="search m-4 p-4 flex items-center">
+          <button
+            className="px-4 py-2 bg-green-100 rounded-lg"
+            onClick={() => {
+              const filteredList = filteredRestaurants.filter(
+                (res) => res.data.avgRating > 4,
+              );
+              setFilteredRestaurants(filteredList);
+            }}
+          >
+            top rated button
+          </button>
+        </div>
+        <div className="search m-4 p-4 flrx items-center">
+          <input
+            type="text"
+            className="border border-gary-400 p-2 rounded-lg"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Search Food or Restaurant"
+          />
+          <button
+            className="px-4 py-2 bg-lime-200 rounded-lg ml-2"
+            onClick={() => {
+              //filter the restaurant cards and update the ui
+              console.log(searchText);
+              //we filter the restaurant from listofrestaurants
+              const filteredRestaurants = listOfRestaurants.filter((res) => {
+                const name = res?.data?.name;
+                if (!name) return false;
+                return name.toLowerCase().includes(searchText.toLowerCase());
+              });
 
-            setFilteredRestaurants(filteredRestaurants);
-          }}
-        >
-          Search
-        </button>
+              setFilteredRestaurants(filteredRestaurants);
+            }}
+          >
+            Search
+          </button>
+        </div>
       </div>
-      <div className="flex flex-wrap">
+      <div className="flex flex-wrap justify-center">
         {/* <RestaurantCard resData={resList[0]} />
         <RestaurantCard resData={resList[1]} />
         <RestaurantCard resData={resList[2]} />
@@ -110,7 +116,11 @@ const Body = () => {
             key={restaurant.data.id}
             to={"/restaurant/" + restaurant.data.id}
           >
-            <RestaurantCard resData={restaurant} />
+            {restaurant.data.promoted ? (
+              <RestaurantCardPromoted resData={restaurant} />
+            ) : (
+              <RestaurantCard resData={restaurant} />
+            )}
           </Link>
         ))}
 
