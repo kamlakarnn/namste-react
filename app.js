@@ -7,6 +7,8 @@ import Contact from "./src/component/Contact";
 import Footer from "./src/component/Footer";
 import Restaurantmenu  from "./src/component/Restaurantmenu";
 import Error from "./src/component/Error";
+import UserContext from "./src/utils/UserContext";
+import { useState, useEffect } from "react" 
 // import Grocery from "./src/component/Grocery"
 
 
@@ -29,7 +31,7 @@ const Title = () => (
   </h1>
 );
 
-const Grocery =lazy(() => import("./src/component/Grocery"))
+const Grocery = lazy(() => import("./src/component/Grocery"))
 
 // this is another component in that i am using title component this is called composition of component.
 const HeadingComponet = () => (
@@ -42,12 +44,24 @@ const HeadingComponet = () => (
 );
 
 const AppLayout = () => {
+  const [userName, setUserName] = useState("wwd");
+
+  useEffect(() => {
+    const data = {
+      name: "N",
+    }
+    setUserName(data.name)
+  }, [])
+
+  console.log("AppLayout - userName:", userName);
+
   return (
     <div className="app">
-      <Header />
-      {/* <Body />
-      <Footer /> */}
-      <Outlet/>
+      <UserContext.Provider value={{ loggedInUser: userName }}>
+        <Header />
+        
+        <Outlet />
+      </UserContext.Provider>
     </div>
   );
 };
@@ -94,3 +108,4 @@ const appRouter = createBrowserRouter([
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(<RouterProvider router={appRouter} />);
+
